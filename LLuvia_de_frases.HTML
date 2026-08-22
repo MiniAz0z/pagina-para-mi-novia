@@ -19,7 +19,7 @@
 <style>
 
 /* =====================================================
-   CONFIGURACIÓN GENERAL
+   GENERAL
 ===================================================== */
 
 * {
@@ -53,7 +53,6 @@ body {
         );
 
     min-height: 100dvh;
-
 }
 
 
@@ -73,7 +72,6 @@ body {
     overflow: hidden;
 
     z-index: 0;
-
 }
 
 
@@ -97,7 +95,6 @@ body {
         moverNube
         linear
         infinite;
-
 }
 
 .nube::before,
@@ -111,7 +108,6 @@ body {
         rgba(255,255,255,.75);
 
     border-radius: 50%;
-
 }
 
 .nube::before {
@@ -121,7 +117,6 @@ body {
 
     left: 25px;
     top: -38px;
-
 }
 
 .nube::after {
@@ -131,7 +126,6 @@ body {
 
     right: 15px;
     top: -50px;
-
 }
 
 
@@ -141,7 +135,6 @@ body {
     left: -250px;
 
     animation-duration: 38s;
-
 }
 
 
@@ -155,7 +148,6 @@ body {
     animation-duration: 48s;
 
     animation-delay: 8s;
-
 }
 
 
@@ -169,7 +161,6 @@ body {
     animation-duration: 55s;
 
     animation-delay: 15s;
-
 }
 
 
@@ -190,7 +181,6 @@ body {
             );
 
     }
-
 }
 
 
@@ -211,7 +201,6 @@ body {
         subirCorazon
         linear
         forwards;
-
 }
 
 
@@ -225,19 +214,16 @@ body {
             scale(.7);
 
         opacity: 0;
-
     }
 
     10% {
 
         opacity: 1;
-
     }
 
     90% {
 
         opacity: 1;
-
     }
 
     100% {
@@ -248,9 +234,7 @@ body {
             scale(1.2);
 
         opacity: 0;
-
     }
-
 }
 
 
@@ -277,7 +261,6 @@ body {
         5s
         ease-in-out
         infinite;
-
 }
 
 
@@ -285,7 +268,6 @@ body {
 
     left: 4%;
     bottom: 8%;
-
 }
 
 
@@ -295,7 +277,6 @@ body {
     top: 18%;
 
     animation-delay: 1s;
-
 }
 
 
@@ -307,7 +288,6 @@ body {
     font-size: 42px;
 
     animation-delay: 2s;
-
 }
 
 
@@ -319,7 +299,6 @@ body {
     font-size: 38px;
 
     animation-delay: 3s;
-
 }
 
 
@@ -331,7 +310,6 @@ body {
         transform:
             translateY(0)
             rotate(-5deg);
-
     }
 
     50% {
@@ -339,9 +317,7 @@ body {
         transform:
             translateY(-18px)
             rotate(5deg);
-
     }
-
 }
 
 
@@ -364,7 +340,6 @@ body {
         2s
         ease-in-out
         infinite;
-
 }
 
 
@@ -377,7 +352,6 @@ body {
 
         transform:
             scale(.7);
-
     }
 
     50% {
@@ -386,9 +360,7 @@ body {
 
         transform:
             scale(1.4);
-
     }
-
 }
 
 
@@ -400,14 +372,14 @@ body {
 
     position: fixed;
 
-    top: 30px;
+    top: 28px;
 
     left: 50%;
 
     transform:
         translateX(-50%);
 
-    width: 90%;
+    width: 92%;
 
     z-index: 8;
 
@@ -417,7 +389,7 @@ body {
 
     font-size:
         clamp(
-            24px,
+            23px,
             5vw,
             45px
         );
@@ -435,7 +407,6 @@ body {
         2.5s
         ease-in-out
         infinite;
-
 }
 
 
@@ -447,7 +418,6 @@ body {
         transform:
             translateX(-50%)
             scale(1);
-
     }
 
     50% {
@@ -455,14 +425,12 @@ body {
         transform:
             translateX(-50%)
             scale(1.05);
-
     }
-
 }
 
 
 /* =====================================================
-   CONTENEDOR DE FRASES
+   CONTENEDOR FRASES
 ===================================================== */
 
 #frases {
@@ -479,7 +447,6 @@ body {
     pointer-events: none;
 
     overflow: hidden;
-
 }
 
 
@@ -491,7 +458,11 @@ body {
 
     position: absolute;
 
-    bottom: -150px;
+    bottom: -160px;
+
+    /*
+       JavaScript colocará aquí el valor exacto.
+    */
 
     left: var(--x);
 
@@ -499,36 +470,37 @@ body {
         translateX(-50%);
 
     /*
-       IMPORTANTE:
-       Nunca será más grande que la pantalla.
+       MUY IMPORTANTE:
+       La frase nunca ocupará más del 82%
+       de la pantalla.
     */
 
     width: auto;
 
-    max-width: min(
-        75vw,
-        500px
-    );
+    max-width: 82vw;
+
+    min-width: 0;
 
     padding:
-        13px 20px;
+        12px 18px;
 
     background:
-        rgba(255,255,255,.96);
+        rgba(255,255,255,.97);
 
     color: #d94f83;
 
     border:
         2px solid
-        rgba(255,255,255,.8);
+        rgba(255,255,255,.9);
 
-    border-radius: 25px;
+    border-radius:
+        22px;
 
     font-size:
         clamp(
-            15px,
-            2.5vw,
-            24px
+            14px,
+            2.3vw,
+            22px
         );
 
     font-weight: 600;
@@ -537,25 +509,35 @@ body {
 
     line-height: 1.35;
 
-    word-wrap: break-word;
+    /*
+       Permite que frases largas
+       se dividan correctamente.
+    */
+
+    white-space: normal;
 
     overflow-wrap: break-word;
 
+    word-break: normal;
+
     box-shadow:
-        0 10px 30px
-        rgba(160,60,100,.20);
+        0 8px 25px
+        rgba(160,60,100,.18);
 
     backdrop-filter:
-        blur(6px);
+        blur(7px);
 
     animation:
         subirFrase
         var(--duracion)
         ease-in-out
         forwards;
-
 }
 
+
+/* =====================================================
+   EMOJI
+===================================================== */
 
 .frase span {
 
@@ -563,15 +545,14 @@ body {
 
     font-size:
         clamp(
-            23px,
+            22px,
             4vw,
-            30px
+            29px
         );
 
-    margin-right: 6px;
+    margin-right: 5px;
 
     vertical-align: middle;
-
 }
 
 
@@ -583,7 +564,7 @@ body {
 
     0% {
 
-        bottom: -150px;
+        bottom: -160px;
 
         opacity: 0;
 
@@ -591,52 +572,52 @@ body {
             translateX(-50%)
             scale(.75)
             rotate(-2deg);
-
     }
+
 
     10% {
 
         opacity: 1;
-
     }
+
 
     25% {
 
         transform:
             translateX(
-                calc(-50% - 10px)
+                calc(-50% - 8px)
             )
             scale(1)
             rotate(1deg);
-
     }
+
 
     45% {
 
         transform:
             translateX(
-                calc(-50% + 10px)
+                calc(-50% + 8px)
             )
             scale(1)
             rotate(-1deg);
-
     }
+
 
     65% {
 
         transform:
             translateX(
-                calc(-50% - 6px)
+                calc(-50% - 5px)
             )
             scale(1);
-
     }
+
 
     85% {
 
         opacity: .9;
-
     }
+
 
     100% {
 
@@ -648,9 +629,7 @@ body {
             translateX(-50%)
             scale(.9)
             rotate(2deg);
-
     }
-
 }
 
 
@@ -687,7 +666,6 @@ body {
         2s
         ease-in-out
         infinite;
-
 }
 
 
@@ -702,7 +680,6 @@ body {
                 -50%
             )
             scale(1);
-
     }
 
     50% {
@@ -713,14 +690,12 @@ body {
                 -50%
             )
             scale(1.1);
-
     }
-
 }
 
 
 /* =====================================================
-   PANTALLA INICIO
+   PANTALLA INICIAL
 ===================================================== */
 
 .pantalla-inicio {
@@ -750,7 +725,6 @@ body {
 
     transition:
         opacity 1s ease;
-
 }
 
 
@@ -758,7 +732,7 @@ body {
 
     width:
         min(
-            90%,
+            92%,
             460px
         );
 
@@ -774,7 +748,8 @@ body {
         2px solid
         rgba(255,255,255,.7);
 
-    border-radius: 35px;
+    border-radius:
+        35px;
 
     backdrop-filter:
         blur(15px);
@@ -782,7 +757,6 @@ body {
     box-shadow:
         0 20px 60px
         rgba(130,40,80,.2);
-
 }
 
 
@@ -797,14 +771,15 @@ body {
             42px
         );
 
-    margin-bottom: 15px;
-
+    margin-bottom:
+        15px;
 }
 
 
 .caja-inicio p {
 
-    color: #a83e6a;
+    color:
+        #a83e6a;
 
     font-size:
         clamp(
@@ -813,10 +788,11 @@ body {
             17px
         );
 
-    line-height: 1.6;
+    line-height:
+        1.6;
 
-    margin-bottom: 25px;
-
+    margin-bottom:
+        25px;
 }
 
 
@@ -831,19 +807,26 @@ body {
     padding:
         15px 32px;
 
-    min-height: 50px;
+    min-height:
+        50px;
 
-    border-radius: 35px;
+    border-radius:
+        35px;
 
-    background: white;
+    background:
+        white;
 
-    color: #d94f83;
+    color:
+        #d94f83;
 
-    font-size: 18px;
+    font-size:
+        18px;
 
-    font-weight: bold;
+    font-weight:
+        bold;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     box-shadow:
         0 8px 25px
@@ -851,7 +834,6 @@ body {
 
     transition:
         .3s;
-
 }
 
 
@@ -859,7 +841,6 @@ body {
 
     transform:
         scale(1.08);
-
 }
 
 
@@ -867,12 +848,11 @@ body {
 
     transform:
         scale(.95);
-
 }
 
 
 /* =====================================================
-   BOTON MUSICA
+   BOTÓN MÚSICA
 ===================================================== */
 
 #musicaBtn {
@@ -901,23 +881,26 @@ body {
 
     border-radius: 50%;
 
-    background: white;
+    background:
+        white;
 
-    color: #d94f83;
+    color:
+        #d94f83;
 
-    font-size: 22px;
+    font-size:
+        22px;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     box-shadow:
         0 5px 20px
         rgba(120,40,80,.2);
-
 }
 
 
 /* =====================================================
-   CELULARES
+   CELULAR
 ===================================================== */
 
 @media (max-width: 600px) {
@@ -930,154 +913,152 @@ body {
                 env(safe-area-inset-top)
             );
 
-        width: 94%;
+        width:
+            94%;
 
         font-size:
             clamp(
-                23px,
+                21px,
                 7vw,
-                32px
+                31px
             );
-
     }
 
 
     .frase {
 
+        /*
+           Dejamos un margen importante
+           a ambos lados.
+        */
+
         max-width:
-            82vw;
+            78vw;
 
         padding:
-            11px 15px;
+            10px 14px;
 
         border-radius:
-            20px;
+            19px;
 
         font-size:
             clamp(
-                14px,
-                4vw,
-                18px
+                13px,
+                3.8vw,
+                17px
             );
 
         line-height:
             1.3;
-
     }
 
 
     .frase span {
 
-        font-size: 24px;
+        font-size:
+            23px;
 
-        margin-right: 4px;
-
+        margin-right:
+            3px;
     }
 
 
     .fresa {
 
-        font-size: 40px;
-
+        font-size:
+            40px;
     }
 
 
     .fresa3 {
 
-        font-size: 32px;
-
+        font-size:
+            32px;
     }
 
 
     .fresa4 {
 
-        font-size: 30px;
-
-    }
-
-
-    .nube {
-
-        transform:
-            scale(.65);
-
+        font-size:
+            29px;
     }
 
 
     .caja-inicio {
 
-        width: 92%;
+        width:
+            92%;
 
         padding:
-            32px 20px;
-
+            30px 19px;
     }
 
 
     .caja-inicio p {
 
-        font-size: 15px;
-
+        font-size:
+            15px;
     }
 
 
     #musicaBtn {
 
-        width: 48px;
+        width:
+            48px;
 
-        height: 48px;
+        height:
+            48px;
 
-        font-size: 20px;
-
+        font-size:
+            20px;
     }
 
 }
 
 
 /* =====================================================
-   CELULARES MUY PEQUEÑOS
+   CELULARES PEQUEÑOS
 ===================================================== */
 
 @media (max-width: 380px) {
 
     .titulo {
 
-        font-size: 22px;
-
+        font-size:
+            20px;
     }
 
 
     .frase {
 
-        max-width: 85vw;
+        max-width:
+            80vw;
 
         padding:
-            10px 13px;
+            9px 12px;
 
-        font-size: 14px;
-
+        font-size:
+            13px;
     }
 
 
     .frase span {
 
-        font-size: 21px;
-
+        font-size:
+            20px;
     }
 
 
     .caja-inicio {
 
         padding:
-            28px 17px;
-
+            25px 15px;
     }
-
 }
 
 
 /* =====================================================
-   PANTALLA HORIZONTAL EN CELULAR
+   CELULAR HORIZONTAL
 ===================================================== */
 
 @media (
@@ -1089,70 +1070,48 @@ and (
 
     .titulo {
 
-        top: 10px;
+        top:
+            8px;
 
-        font-size: 22px;
-
+        font-size:
+            21px;
     }
 
 
     .caja-inicio {
 
         padding:
-            20px;
-
+            18px;
     }
 
 
     .caja-inicio h1 {
 
-        font-size: 28px;
+        font-size:
+            27px;
 
-        margin-bottom: 8px;
-
+        margin-bottom:
+            7px;
     }
 
 
     .caja-inicio p {
 
-        margin-bottom: 12px;
+        margin-bottom:
+            10px;
 
-        font-size: 14px;
-
+        font-size:
+            13px;
     }
 
 
     .boton {
 
         padding:
-            10px 25px;
-
+            9px 25px;
     }
-
 }
 
-
-/* =====================================================
-   REDUCIR MOVIMIENTO
-===================================================== */
-
-@media (
-    prefers-reduced-motion: reduce
-) {
-
-    *,
-    *::before,
-    *::after {
-
-        animation-duration:
-            1ms !important;
-
-        animation-iteration-count:
-            1 !important;
-
-    }
-
-}
 
 </style>
 
@@ -1186,7 +1145,8 @@ and (
     class="pantalla-inicio"
     id="inicio">
 
-    <div class="caja-inicio">
+    <div
+        class="caja-inicio">
 
         <h1>
             💗 Para ti 💗
@@ -1200,6 +1160,7 @@ and (
             🍓☁️💕
 
         </p>
+
 
         <button
             class="boton"
@@ -1221,16 +1182,12 @@ and (
 <div class="fondo">
 
 
-    <!-- NUBES -->
-
     <div class="nube"></div>
 
     <div class="nube"></div>
 
     <div class="nube"></div>
 
-
-    <!-- FRESAS -->
 
     <div class="fresa fresa1">
         🍓
@@ -1248,8 +1205,6 @@ and (
         🍓
     </div>
 
-
-    <!-- BRILLOS -->
 
     <div
         class="brillo"
@@ -1301,16 +1256,18 @@ and (
 
     </div>
 
-
 </div>
 
 
 <!-- =====================================================
-     CORAZÓN CENTRAL
+     CORAZÓN
 ===================================================== -->
 
-<div class="corazon-central">
+<div
+    class="corazon-central">
+
     ❤️
+
 </div>
 
 
@@ -1333,7 +1290,7 @@ and (
 
 
 <!-- =====================================================
-     BOTON MUSICA
+     MUSICA
 ===================================================== -->
 
 <button
@@ -1498,28 +1455,11 @@ const frases = [
 
 
 /* =====================================================
-   CARRILES PARA LAS FRASES
-===================================================== */
-
-const posiciones = [
-
-    "12%",
-    "25%",
-    "38%",
-    "50%",
-    "62%",
-    "75%",
-    "88%"
-
-];
-
-
-let ultimoCarril = -1;
-
-
-/* =====================================================
    CREAR FRASE
 ===================================================== */
+
+let ultimaPosicion = -1;
+
 
 function crearFrase() {
 
@@ -1528,6 +1468,10 @@ function crearFrase() {
             "frases"
         );
 
+
+    /* -----------------------------------------------
+       Elegir frase
+    ------------------------------------------------ */
 
     const frase =
         frases[
@@ -1538,6 +1482,10 @@ function crearFrase() {
         ];
 
 
+    /* -----------------------------------------------
+       Crear elemento
+    ------------------------------------------------ */
+
     const elemento =
         document.createElement(
             "div"
@@ -1547,51 +1495,6 @@ function crearFrase() {
     elemento.className =
         "frase";
 
-
-    /* Elegir carril */
-
-    let carril;
-
-
-    do {
-
-        carril =
-            Math.floor(
-                Math.random() *
-                posiciones.length
-            );
-
-    }
-
-    while (
-        carril === ultimoCarril
-    );
-
-
-    ultimoCarril =
-        carril;
-
-
-    elemento.style.setProperty(
-        "--x",
-        posiciones[carril]
-    );
-
-
-    /* Duración */
-
-    const duracion =
-        7 +
-        Math.random() * 2;
-
-
-    elemento.style.setProperty(
-        "--duracion",
-        duracion + "s"
-    );
-
-
-    /* Contenido */
 
     elemento.innerHTML = `
 
@@ -1604,12 +1507,145 @@ function crearFrase() {
     `;
 
 
+    /*
+       Primero agregamos la frase
+       fuera de pantalla para poder
+       conocer su tamaño real.
+    */
+
+    elemento.style.visibility =
+        "hidden";
+
+    elemento.style.left =
+        "50%";
+
+
     contenedor.appendChild(
         elemento
     );
 
 
-    /* Eliminar */
+    /* =================================================
+       CALCULAR ANCHO REAL
+    ================================================= */
+
+    const anchoPantalla =
+        window.innerWidth;
+
+
+    const anchoFrase =
+        elemento.offsetWidth;
+
+
+    /*
+       Margen de seguridad.
+    */
+
+    const margen =
+        Math.max(
+            15,
+            anchoPantalla * 0.05
+        );
+
+
+    /*
+       Evitamos que la frase
+       toque los bordes.
+    */
+
+    const mitadFrase =
+        anchoFrase / 2;
+
+
+    const izquierda =
+        mitadFrase + margen;
+
+
+    const derecha =
+        anchoPantalla -
+        mitadFrase -
+        margen;
+
+
+    let posicion;
+
+
+    /* =================================================
+       SI ES MUY GRANDE
+    ================================================= */
+
+    if (
+        derecha <= izquierda
+    ) {
+
+        posicion =
+            anchoPantalla / 2;
+
+    }
+
+    else {
+
+        posicion =
+            izquierda +
+            Math.random() *
+            (derecha - izquierda);
+
+    }
+
+
+    /* =================================================
+       EVITAR QUE SALGAN REPETIDAS
+    ================================================= */
+
+    if (
+        Math.abs(
+            posicion -
+            ultimaPosicion
+        ) < anchoFrase * .35
+        &&
+        derecha > izquierda
+    ) {
+
+        posicion =
+            izquierda +
+            Math.random() *
+            (derecha - izquierda);
+
+    }
+
+
+    ultimaPosicion =
+        posicion;
+
+
+    elemento.style.left =
+        posicion + "px";
+
+
+    /* =================================================
+       DURACIÓN
+    ================================================= */
+
+    const duracion =
+        7 +
+        Math.random() * 2;
+
+
+    elemento.style.setProperty(
+        "--duracion",
+        duracion + "s"
+    );
+
+
+    /* Mostrar */
+
+    elemento.style.visibility =
+        "visible";
+
+
+    /* =================================================
+       ELIMINAR
+    ================================================= */
 
     setTimeout(
         () => {
@@ -1624,10 +1660,10 @@ function crearFrase() {
 
 
 /* =====================================================
-   INICIAR FRASES
+   FRASES
 ===================================================== */
 
-let intervaloFrases = null;
+let intervaloFrases;
 
 
 function comenzarFrases() {
@@ -1703,7 +1739,7 @@ function comenzar() {
 
 
 /* =====================================================
-   MUSICA ON / OFF
+   MUSICA
 ===================================================== */
 
 function toggleMusica() {
@@ -1744,7 +1780,7 @@ function toggleMusica() {
 
 
 /* =====================================================
-   CORAZONES FLOTANTES
+   CORAZONES
 ===================================================== */
 
 function crearCorazon() {
@@ -1780,19 +1816,22 @@ function crearCorazon() {
 
 
     corazon.style.left =
-        Math.random() * 100 +
+        Math.random() *
+        100 +
         "%";
 
 
     corazon.style.fontSize =
         15 +
-        Math.random() * 25 +
+        Math.random() *
+        25 +
         "px";
 
 
     const duracion =
         8 +
-        Math.random() * 7;
+        Math.random() *
+        7;
 
 
     corazon.style.animationDuration =
@@ -1821,7 +1860,7 @@ function crearCorazon() {
 
 
 /* =====================================================
-   GENERAR CORAZONES
+   CORAZONES AUTOMÁTICOS
 ===================================================== */
 
 setInterval(
@@ -1846,6 +1885,25 @@ for (
     );
 
 }
+
+
+/* =====================================================
+   SI CAMBIA EL TAMAÑO DE LA PANTALLA
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        /*
+           No hacemos nada agresivo.
+           Las nuevas frases se calcularán
+           automáticamente con el nuevo tamaño.
+        */
+
+    }
+);
+
 
 </script>
 
